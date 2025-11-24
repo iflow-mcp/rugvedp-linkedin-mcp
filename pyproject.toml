@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_linkedin-mcp"
+version = "0.1.0"
+description = "A powerful LinkedIn profile analyzer MCP server that interacts with LinkedIn's API to fetch, analyze, and manage LinkedIn posts data."
+authors = [
+    {name = "Rugved Patil", email = "rugved@example.com"}
+]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = [
+    "requests",
+    "python-dotenv",
+    "fastmcp"
+]
+
+[project.scripts]
+linkedin-mcp = "main:mcp.run"
+
+[project.urls]
+Homepage = "https://github.com/rugvedp/linkedin-mcp"
+Repository = "https://github.com/rugvedp/linkedin-mcp.git"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

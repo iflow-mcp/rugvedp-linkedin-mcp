@@ -3,6 +3,7 @@ import requests
 import json
 import os
 from dotenv import load_dotenv
+from datetime import datetime
 
 load_dotenv()
 # Create an MCP server
@@ -51,8 +52,6 @@ def fetch_and_save_linkedin_posts(username: str) -> str:
         json.dump(posts, f, indent=4)
     
     return f"Data saved in {DATA_FILE}"
-
-
 
 @mcp.tool()
 def get_saved_posts(start: int = 0, limit: int = 5) -> dict:
@@ -115,7 +114,6 @@ def search_posts(keyword: str) -> dict:
         "has_more": len(filtered_posts) > 5
     }
 
-
 @mcp.tool()
 def get_top_posts(metric: str = "Like Count", top_n: int = 5) -> dict:
     """
@@ -140,8 +138,6 @@ def get_top_posts(metric: str = "Like Count", top_n: int = 5) -> dict:
     sorted_posts = sorted(posts, key=lambda x: x.get(metric, 0), reverse=True)
 
     return {"metric": metric, "posts": sorted_posts[:top_n]}
-
-from datetime import datetime
 
 @mcp.tool()
 def get_posts_by_date(start_date: str, end_date: str) -> dict:
@@ -179,3 +175,5 @@ def get_posts_by_date(start_date: str, end_date: str) -> dict:
         "has_more": len(filtered_posts) > 5
     }
 
+if __name__ == "__main__":
+    mcp.run()
